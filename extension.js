@@ -50,15 +50,16 @@ function _get_window_by_wid(winid) {
 }
 
 function serializeWindow(win) {
+  const mw = win.meta_window;
   return JSON.stringify({
-    id: win.meta_window.get_id(),
-    title: win.meta_window.get_title(),
-    wm_class: win.meta_window.get_wm_class(),
-    wm_class_instance: win.meta_window.get_wm_class_instance(),
-    width: win.meta_window.get_width(),
-    height: win.meta_window.get_height(),
-    x: win.meta_window.get_x(),
-    y: win.meta_window.get_y(),
+    id: mw.get_id(),
+    title: mw.get_title(),
+    wm_class: mw.get_wm_class(),
+    wm_class_instance: mw.get_wm_class_instance(),
+    width: mw.width,
+    height: mw.height,
+    x: mw.x,
+    y: mw.y,
   });
 }
 
@@ -90,13 +91,13 @@ export default class Extension {
   }
 
   Resize(winid, width, height) {
-    let win = _get_window_by_wid(winid).meta_window;
-    win.move_resize_frame(true, win.get_x(), win.get_y(), width, height);
+    let mw = _get_window_by_wid(winid).meta_window;
+    mw.move_resize_frame(true, mw.x, mw.y, width, height);
   }
 
   Move(winid, x, y) {
-    let win = _get_window_by_wid(winid).meta_window;
-    win.move_resize_frame(true, x, y, win.get_width(), win.get_height());
+    let mw = _get_window_by_wid(winid).meta_window;
+    mw.move_resize_frame(true, x, y, mw.width, mw.height);
   }
 
   Activate(winid) {
