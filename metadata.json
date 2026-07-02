@@ -1,0 +1,14 @@
+{
+  "name": "Window Calls Plus",
+  "description": "Adds D-Bus methods to raise/lower/move/resize windows",
+  "uuid": "window-calls-plus@spacedouut.xyz",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "version": 1
+}
